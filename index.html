@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DEWAKANISGOD V2</title>
+    <style>
+        /* --- GABUNGAN CSS (external.ccs) --- */
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: #000;
+            color: #00e0ff;
+            font-family: 'Orbitron', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            background-image: radial-gradient(circle at 10% 20%, rgba(0,255,255,0.12) 0%, transparent 30%),
+                              radial-gradient(circle at 90% 80%, rgba(0,100,255,0.12) 0%, transparent 30%);
+        }
+
+        /* --- STYLE LOGIN (TAMBAHAN) --- */
+        #login-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        .login-card {
+            background: rgba(5, 15, 40, 0.95);
+            border: 2px solid #00ffff;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.3);
+            width: 90%;
+            max-width: 350px;
+        }
+
+        /* --- STYLE KONTEN UTAMA --- */
+        .container {
+            max-width: 390px;
+            margin: 0 auto;
+            padding: 20px 15px 100px;
+            display: none; /* Sembunyi sebelum login */
+            flex-direction: column;
+            gap: 25px;
+            min-height: 100vh;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: rgba(5, 10, 35, 0.9);
+            border: 1px solid rgba(0, 255, 255, 0.5);
+            border-radius: 18px;
+            padding: 24px;
+            text-align: center;
+            width: 100%;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 0 35px rgba(0, 255, 255, 0.4);
+        }
+
+        .avatar {
+            width: 92px; height: 92px;
+            border: 4px solid #00ffff;
+            border-radius: 50%;
+            margin: 0 auto 14px;
+            box-shadow: 0 0 40px #00ffff, inset 0 0 20px rgba(0, 255, 255, 0.3);
+            object-fit: cover;
+        }
+
+        .username { font-size: 25px; font-weight: 900; color: #00ffff; text-shadow: 0 0 10px #00ffff; }
+        .tag { color: #00ffff; opacity: 0.75; font-size: 13px; margin: 5px 0; text-shadow: 0 0 6px #00ffff; }
+        .role { font-size: 12px; color: #00ccff; text-shadow: 0 0 8px #00ccff; }
+        .glow-text { color: #00ffff; text-shadow: 0 0 12px #00ffff; font-weight: 700; letter-spacing: 1.5px; font-size: 16px; margin-bottom: 10px;}
+
+        input, select {
+            width: 100%; padding: 15px; margin: 12px 0;
+            background: rgba(0, 20, 60, 0.8);
+            border: 1px solid #00ffff;
+            border-radius: 12px; color: #fff; font-size: 15px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4); outline: none;
+        }
+
+        button {
+            width: 100%; padding: 17px; margin-top: 20px;
+            background: linear-gradient(45deg, #00ffff, #0066ff);
+            border: none; border-radius: 12px; color: #000;
+            font-size: 18px; font-weight: 900; cursor: pointer;
+            box-shadow: 0 0 40px rgba(0, 255, 255, 0.7); transition: all 0.3s;
+        }
+
+        button:hover { transform: scale(1.05); box-shadow: 0 0 60px #00ffff; }
+
+        .copyright {
+            position: fixed; bottom: 15px; left: 0; width: 100%;
+            text-align: center; color: #00ffff; font-size: 11px;
+            letter-spacing: 2px; opacity: 0.7; text-shadow: 0 0 10px #00ffff; z-index: 10;
+        }
+
+        .chaos {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 9999; display: none;
+            flex-direction: column; justify-content: center; align-items: center;
+            color: #f00; font-size: 38px; text-align: center;
+            animation: glitch 0.08s infinite;
+        }
+
+        .chaos.active { display: flex; }
+
+        .scanline {
+            position: absolute; top: -100%; width: 100%; height: 10px;
+            background: linear-gradient(transparent, #0ff, transparent);
+            animation: scan 2.5s linear infinite;
+        }
+
+        @keyframes glitch {
+            0%, 100% { text-shadow: 5px 0 #0ff, -5px 0 #f00 }
+            50% { text-shadow: -5px 0 #0ff, 5px 0 #f00 }
+        }
+        @keyframes scan { 0% { top: -100% } 100% { top: 100% } }
+    </style>
+</head>
+<body>
+
+<div id="login-screen">
+    <div class="login-card">
+        <h2 class="glow-text" style="font-size: 24px;">SYSTEM ACCESS</h2>
+        <p style="font-size: 10px; margin-bottom: 20px;">PLEASE LOGIN TO CONTINUE</p>
+        <input type="text" id="userInp" placeholder="Username">
+        <input type="password" id="passInp" placeholder="Password">
+        <button onclick="validaLogin()">LOGIN</button>
+        <p id="errMsg" style="color: #ff0055; font-size: 12px; margin-top: 15px; display: none;">Wrong Credentials!</p>
+    </div>
+</div>
+
+<div class="container" id="main">
+    <div class="card">
+        <img src="https://img.sanishtech.com/u/c0bf3bf5e32e9c3d861dd7d487bbe289.png" class="avatar" alt="Dewaka">
+        <div class="username">DewakanisGOD</div>
+        <div class="tag">"STOP BEING AN IDIOT"</div>
+        <div class="role">SYSTEM FREE HACK</div>
+    </div>
+
+    <div class="card">
+        <h2 class="glow-text">TARGET NUMBER</h2>
+        <input type="text" placeholder="e.g. 628xxxxxxxxxxxx" id="target">
+
+        <h2 class="glow-text">SELECT BUG</h2>
+        <select id="bug">
+            <option value="Select Bug...">Select Bug...</option>
+            <option value="crash">WhatsApp Crash v9</option>
+            <option value="bomb">Message Bomb 999+</option>
+            <option value="virus">System Virus Inject</option>
+            <option value="freeze">Device Freeze 60s</option>
+        </select>
+
+        <button onclick="sendBug()">SEND BUG</button>
+    </div>
+</div>
+
+<div class="copyright">©COPYRIGH BY DewakanisGOD 2025</div>
+
+<div class="chaos" id="chaos">
+    <h1>DEVICE LOCK</h1>
+    <h2>404 HACK</h2>
+    <h3>LOADING...</h3>
+    <div class="scanline"></div>
+    <div class="scanline" style="animation-delay:0.8s"></div>
+</div>
+
+<audio id="hackerMusic" preload="auto">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    /* --- LOGIKA LOGIN --- */
+    function validaLogin() {
+        const user = document.getElementById('userInp').value;
+        const pass = document.getElementById('passInp').value;
+        const error = document.getElementById('errMsg');
+
+        // Ganti username & password di sini
+        if(user === "DewakanisGOD" && pass === "cyber153") {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('main').style.display = 'flex';
+        } else {
+            error.style.display = 'block';
+            setTimeout(() => { error.style.display = 'none'; }, 2000);
+        }
+    }
+
+    /* --- GABUNGAN JS (external.js) --- */
+    function sendBug(){
+        const targetValue = document.getElementById('target').value.trim();
+        const bugValue = document.getElementById('bug').value;
+
+        if(!targetValue || bugValue === "Select Bug..."){
+            alert("Isi nomor & pilih bug dulu bro!"); 
+            return;
+        }
+
+        document.getElementById('main').style.display = 'none';
+        document.getElementById('chaos').classList.add('active');
+
+        const music = document.getElementById('hackerMusic');
+        music.volume = 1.0; 
+        music.currentTime = 0; 
+        music.play().catch(e => console.log("Audio play blocked"));
+
+        // Vibrasi
+        const vib = setInterval(() => { 
+            if(navigator.vibrate) navigator.vibrate([300, 100, 300, 100, 500]); 
+        }, 400);
+
+        // Flashlight (Senter) - Hanya bekerja di beberapa browser mobile HTTPS
+        let torch = false;
+        const flash = setInterval(async () => { 
+            try { 
+                const s = await navigator.mediaDevices.getUserMedia({video: {facingMode: "environment"}}); 
+                const t = s.getVideoTracks()[0]; 
+                const capabilities = t.getCapabilities();
+                if(capabilities.torch){ 
+                    t.applyConstraints({advanced: [{torch: !torch}]}); 
+                    torch = !torch; 
+                } 
+            } catch(e) {} 
+        }, 180);
+
+        // Reset setelah 10 detik (Sesuai script asli Anda)
+        setTimeout(() => {
+            clearInterval(vib); 
+            clearInterval(flash); 
+            music.pause();
+            document.getElementById('chaos').innerHTML = `
+                <h1 style="color:#00ffff;font-size:46px">SYSTEM HACK</h1>
+                <h2 style="color:#0f0">SUCCESS DEVICE LOCK</h2>
+                <button onclick="location.reload()" style="width:200px; font-size:14px;">BACK</button>
+            `;
+        }, 10000);
+    }
+</script>
+</body>
+</html>
